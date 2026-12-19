@@ -1,0 +1,54 @@
+/* Gemeinsame Regeln für alle Unterseiten */
+@import url("style.css");
+
+:root { --ton: #d9cdea; }
+
+body { display: block; height: auto; min-height: 100%; }
+
+.nav a[aria-current="page"] { border-color: var(--tinte); }
+
+.band {
+  background: var(--ton);
+  border-bottom: 1px solid var(--tinte);
+  padding: clamp(2.5rem, 7vw, 5rem) 1.5rem;
+}
+.band > div { max-width: 1200px; margin: 0 auto; }
+.band h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  margin-bottom: 0.8rem;
+}
+.band p { max-width: 50ch; font-size: 1.1rem; line-height: 1.5; }
+
+.seite { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+
+/* Kontakt */
+.kontakt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+.kontakt form { display: grid; gap: 0.4rem; }
+.kontakt label { font-weight: 500; margin-top: 0.6rem; }
+.kontakt input, .kontakt textarea {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--tinte);
+  background: #fff;
+  color: var(--tinte);
+}
+.kontakt .knopf {
+  justify-self: start;
+  margin-top: 1.2rem;
+  border: 1px solid var(--tinte);
+  background: var(--tinte);
+  color: var(--papier);
+  font: inherit;
+  cursor: pointer;
+}
+.kontakt .knopf:hover { background: var(--akzent); color: var(--tinte); }
+.kontakt address { font-style: normal; line-height: 1.6; display: grid; gap: 1.2rem; align-content: start; }
+
+
+@media (max-width: 700px) {
+  .kontakt { grid-template-columns: 1fr; gap: 2rem; }
+}

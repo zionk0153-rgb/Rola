@@ -1,0 +1,6 @@
+/* Neu */
+@import url("seite.css");
+
+:root { --ton: #d9cdea; }
+
+.foto { aspect-ratio: 3 / 4; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rola – Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <section class="slider" aria-label="Kollektion Herbst 2026">
+      <div class="spur">
+        <!-- Kopie von Bild 1 (für nahtlose Wiederholung) -->
+        <figure class="bild b1"><img src="bilder/bild1.jpg" alt="" aria-hidden="true"></figure>
+        <figure class="bild b5"><img src="bilder/bild5.jpg" alt="Rola Look 5"></figure>
+        <figure class="bild b4"><img src="bilder/bild4.jpg" alt="Rola Look 4"></figure>
+        <figure class="bild b3"><img src="bilder/bild3.jpg" alt="Rola Look 3"></figure>
+        <figure class="bild b2"><img src="bilder/bild2.jpg" alt="Rola Look 2"></figure>
+        <figure class="bild b1"><img src="bilder/bild1.jpg" alt="Rola Look 1"></figure>
+      </div>
+      <div class="titel">
+        <h1>Herbst 2026</h1>
+        <a href="damen.html" class="knopf">Kollektion ansehen</a>
+      </div>
+    </section>
+  
+    <section class="kacheln" aria-label="Kategorien">
+      <a href="damen.html" style="--f:#e0cfc9">Damen</a>
+      <a href="herren.html" style="--f:#c9d4d0">Herren</a>
+      <a href="kinder.html" style="--f:#efdfb8">Kinder</a>
+      <a href="sale.html" style="--f:#ecc0bb">Sale</a>
+    </section>
+
+    <section class="reihe">
+      <div class="reihenkopf"><h2>Neuheiten</h2><a href="neu.html">Alle ansehen</a></div>
+      <div class="raster" data-kat="neu" data-max="4"></div>
+    </section>
+
+    <section class="reihe">
+      <div class="reihenkopf"><h2>Bestseller</h2><a href="damen.html">Alle ansehen</a></div>
+      <div class="raster" data-kat="best" data-max="4"></div>
+    </section>
+
+    <section class="banner-sale">
+      <h2>Bis zu 40 % im Sale</h2>
+      <a href="sale.html" class="knopf">Jetzt sparen</a>
+    </section>
+
+    <section class="newsletter">
+      <h2>10 % auf deine erste Bestellung</h2>
+      <p>Melde dich für den Rola-Newsletter an.</p>
+      <form action="#">
+        <input type="email" placeholder="Deine E-Mail" aria-label="E-Mail" required>
+        <button type="submit">Anmelden</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="produkte.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

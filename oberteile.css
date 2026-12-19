@@ -1,0 +1,6 @@
+/* Oberteile */
+@import url("seite.css");
+
+:root { --ton: #d3dcec; }
+
+.foto { aspect-ratio: 3 / 4; }

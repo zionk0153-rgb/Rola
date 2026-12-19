@@ -1,0 +1,6 @@
+/* Damen */
+@import url("seite.css");
+
+:root { --ton: #e7d3d0; }
+
+.foto { aspect-ratio: 3 / 4; }

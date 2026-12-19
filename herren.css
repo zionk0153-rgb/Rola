@@ -1,0 +1,6 @@
+/* Herren */
+@import url("seite.css");
+
+:root { --ton: #cdd8d4; }
+
+.foto { aspect-ratio: 3 / 4; }

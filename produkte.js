@@ -1,0 +1,31 @@
+/* Alle Produkte an einer Stelle. Neues Produkt = neue Zeile.
+   [id, Name, Kategorie, Preis, Alter Preis (0 = kein Sale), Neu (1/0), Bestseller (1/0), Farbe, Farbwert] */
+const PRODUKTE = [
+  ["p01","Woll-Mantel Nora","damen",249,0,1,1,"Sand","#cbb9a0"],
+  ["p02","Blazer Clara","damen",119,179,0,1,"Schwarz","#2b2b2b"],
+  ["p03","Rollkragenpullover Eva","damen",109,0,1,0,"Creme","#e9e2d2"],
+  ["p04","Trenchcoat Anni","damen",259,0,0,1,"Sand","#cbb9a0"],
+  ["p05","Sakko Jonas","herren",219,0,1,1,"Navy","#3b4a66"],
+  ["p06","Oxford-Hemd Max","herren",89,0,0,1,"Hellblau","#b9cde0"],
+  ["p07","Wollmantel Karl","herren",189,279,0,0,"Grau","#b4b6b8"],
+  ["p08","Strickjacke Finn","herren",129,0,1,0,"Oliv","#7d8460"],
+  ["p09","Regenjacke Mini","kinder",69,0,1,1,"Senf","#d9b44a"],
+  ["p10","Sweatshirt Pelle","kinder",45,0,0,0,"Grau","#b4b6b8"],
+  ["p11","Latzhose Emma","kinder",59,0,1,0,"Hellblau","#b9cde0"],
+  ["p12","Wickelkleid Vera","kleider",149,0,1,1,"Bordeaux","#7b2d3b"],
+  ["p13","Strickkleid Hanna","kleider",79,129,0,0,"Grau","#b4b6b8"],
+  ["p14","Maxikleid Sonja","kleider",169,0,0,1,"Salbei","#a9b9a2"],
+  ["p15","Samtkleid Greta","kleider",189,0,1,0,"Navy","#3b4a66"],
+  ["p16","Seidenbluse Mara","oberteile",89,139,0,0,"Rosé","#e0b9b5"],
+  ["p17","Basic-Shirt Rola","oberteile",35,0,0,1,"Creme","#e9e2d2"],
+  ["p18","Feinstrick Nele","oberteile",99,0,1,0,"Salbei","#a9b9a2"],
+  ["p19","Streifenshirt Yara","oberteile",49,0,0,0,"Navy","#3b4a66"],
+  ["p20","Straight Jeans Alex","hosen",109,0,0,1,"Navy","#3b4a66"],
+  ["p21","Bundfaltenhose Rike","hosen",119,0,1,0,"Schwarz","#2b2b2b"],
+  ["p22","Cargohose Sam","hosen",99,0,0,0,"Oliv","#7d8460"],
+  ["p23","Cordhose Theo","hosen",59,95,0,0,"Senf","#d9b44a"],
+  ["p24","Ledertasche Rola","accessoires",189,0,1,1,"Schwarz","#2b2b2b"],
+  ["p25","Wollschal Hygge","accessoires",59,0,0,0,"Bordeaux","#7b2d3b"],
+  ["p26","Gürtel Classic","accessoires",49,0,0,0,"Sand","#cbb9a0"],
+  ["p27","Mütze Merino","accessoires",35,0,1,0,"Grau","#b4b6b8"]
+];

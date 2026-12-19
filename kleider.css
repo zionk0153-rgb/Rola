@@ -1,0 +1,6 @@
+/* Kleider */
+@import url("seite.css");
+
+:root { --ton: #e3c9d6; }
+
+.foto { aspect-ratio: 2 / 3; }

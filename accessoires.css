@@ -1,0 +1,6 @@
+/* Accessoires */
+@import url("seite.css");
+
+:root { --ton: #cfe0d3; }
+
+.foto { aspect-ratio: 1 / 1; }

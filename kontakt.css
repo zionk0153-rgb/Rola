@@ -1,0 +1,6 @@
+/* Kontakt */
+@import url("seite.css");
+
+:root { --ton: #d9d4ea; }
+
+.foto { aspect-ratio: 3 / 4; }

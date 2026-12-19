@@ -1,0 +1,8 @@
+/* Kinder */
+@import url("seite.css");
+
+:root { --ton: #f0dfb8; }
+
+.foto { aspect-ratio: 1 / 1; }
+
+.raster { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }

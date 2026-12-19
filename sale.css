@@ -1,0 +1,9 @@
+/* Sale */
+@import url("seite.css");
+
+:root { --ton: #ecc9c4; }
+
+.foto { aspect-ratio: 3 / 4; }
+
+.sale { color: #a3262a; font-weight: 500; }
+.alt { text-decoration: line-through; opacity: 0.6; margin-right: 0.6rem; }
