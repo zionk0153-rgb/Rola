@@ -24,9 +24,49 @@
   const preisHtml = p => p.alt ? `<span class="alt">${eur(p.alt)}</span><span class="sale">${eur(p.preis)}</span>` : `<span>${eur(p.preis)}</span>`;
   const karte = p => `<a class="karte" href="produkt.html?id=${p.id}"><div class="foto" style="--f:${p.hex}"></div><h2>${p.name}</h2><p class="preis">${preisHtml(p)}</p></a>`;
 
-  const korb = () => { try { return JSON.parse(localStorage.getItem("rola-korb")) || []; } catch (e) { return []; } };
-  const setKorb = a => { try { localStorage.setItem("rola-korb", JSON.stringify(a)); } catch (e) {} };
-  const zahl = () => { const e = document.getElementById("korbzahl"); if (e) e.textContent = korb().length; };
+  /* Supabase-Verbindung, nur wenn config.js und die Bibliothek geladen sind */
+  const db = (typeof supabase !== "undefined" && typeof SUPABASE_URL !== "undefined" && !SUPABASE_URL.startsWith("DEINE") && !SUPABASE_KEY.startsWith("DEIN"))
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  let user = null;
+
+  /* Warenkorb: lokal im Browser, bei Anmeldung zusätzlich in Supabase */
+  const lokal = () => { try { return JSON.parse(localStorage.getItem("rola-korb")) || []; } catch (e) { return []; } };
+  const setLokal = a => { try { localStorage.setItem("rola-korb", JSON.stringify(a)); } catch (e) {} };
+  let korbListe = lokal();
+  const zahl = () => { const e = document.getElementById("korbzahl"); if (e) e.textContent = korbListe.length; };
+  const korb = () => korbListe;
+
+  const ladeKorb = async () => {
+    if (!db || !user) { korbListe = lokal(); return; }
+    /* Lokale Artikel einmalig ins Konto übernehmen */
+    const alt = lokal();
+    if (alt.length) {
+      await db.from("warenkorb").insert(alt.map(i => ({ produkt_id: i.id, groesse: i.g })));
+      setLokal([]);
+    }
+    const r = await db.from("warenkorb").select("id, produkt_id, groesse").order("id");
+    korbListe = r.error ? [] : r.data.map(z => ({ id: z.produkt_id, g: z.groesse, zid: z.id }));
+  };
+
+  const hinzu = async (id, g) => {
+    if (db && user) {
+      const r = await db.from("warenkorb").insert({ produkt_id: id, groesse: g }).select("id").single();
+      if (!r.error) korbListe.push({ id, g, zid: r.data.id });
+    } else {
+      korbListe.push({ id, g });
+      setLokal(korbListe);
+    }
+    zahl();
+  };
+
+  const entferne = async n => {
+    const i = korbListe[n];
+    if (!i) return;
+    if (db && user && i.zid) await db.from("warenkorb").delete().eq("id", i.zid);
+    korbListe.splice(n, 1);
+    if (!(db && user)) setLokal(korbListe);
+    zahl();
+  };
 
   /* Kopf und Fuß auf jeder Seite */
   const seite = location.pathname.split("/").pop().replace(".html","") || "index";
@@ -67,10 +107,10 @@
     pe.innerHTML = `<div class="pfoto" style="--f:${p.hex}"></div><div class="pinfo"><p class="kat">${KATN[p.kat]}</p><h1>${p.name}</h1><p class="preis">${preisHtml(p)}</p><p>Farbe: ${p.farbe}</p><p><strong>Größe</strong></p><div class="groessen">${["XS","S","M","L","XL"].map(g => `<button type="button" data-g="${g}">${g}</button>`).join("")}</div><button type="button" class="knopf voll" id="inkorb">In den Warenkorb</button><p id="meldung" role="status"></p><details open><summary>Beschreibung</summary><p>Beispieltext: Hier steht die Beschreibung des Produkts.</p></details><details><summary>Material und Pflege</summary><p>Beispieltext: Material und Waschhinweise.</p></details><details><summary>Versand und Rückgabe</summary><p>Beispieltext: Kostenloser Versand ab 50 €, 30 Tage Rückgabe.</p></details></div>`;
     let gew = "";
     pe.querySelectorAll(".groessen button").forEach(b => b.onclick = () => { gew = b.dataset.g; pe.querySelectorAll(".groessen button").forEach(x => x.classList.toggle("an", x === b)); });
-    document.getElementById("inkorb").onclick = () => {
+    document.getElementById("inkorb").onclick = async () => {
       const m = document.getElementById("meldung");
       if (!gew) { m.textContent = "Bitte wähle eine Größe."; return; }
-      const k = korb(); k.push({id: p.id, g: gew}); setKorb(k); zahl();
+      await hinzu(p.id, gew);
       m.textContent = "Zum Warenkorb hinzugefügt.";
     };
     document.querySelector("[data-passt]").innerHTML = P.filter(x => x.kat === p.kat && x.id !== p.id).slice(0, 4).map(karte).join("");
@@ -78,16 +118,14 @@
 
   /* Warenkorb */
   const kz = document.getElementById("korb");
-  if (kz) {
-    const zeichne = () => {
-      const k = korb();
-      if (!k.length) { kz.innerHTML = '<p>Dein Warenkorb ist leer.</p><p><a class="knopf" href="neu.html">Weiter einkaufen</a></p>'; return; }
-      const sum = k.reduce((s, i) => s + P.find(p => p.id === i.id).preis, 0);
-      kz.innerHTML = k.map((i, n) => { const p = P.find(x => x.id === i.id); return `<div class="zeile"><div class="mini" style="--f:${p.hex}"></div><div><strong>${p.name}</strong><br>Größe ${i.g}</div><span>${eur(p.preis)}</span><button type="button" data-n="${n}">Entfernen</button></div>`; }).join("") + `<p class="summe">Summe: ${eur(sum)}</p><button type="button" class="knopf" disabled>Zur Kasse (folgt mit Shopsystem)</button>`;
-      kz.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { const k2 = korb(); k2.splice(+b.dataset.n, 1); setKorb(k2); zeichne(); zahl(); });
-    };
-    zeichne();
-  }
+  const zeichneKorb = () => {
+    if (!kz) return;
+    const k = korb();
+    if (!k.length) { kz.innerHTML = '<p>Dein Warenkorb ist leer.</p><p><a class="knopf" href="neu.html">Weiter einkaufen</a></p>'; return; }
+    const sum = k.reduce((s, i) => s + P.find(p => p.id === i.id).preis, 0);
+    kz.innerHTML = k.map((i, n) => { const p = P.find(x => x.id === i.id); return `<div class="zeile"><div class="mini" style="--f:${p.hex}"></div><div><strong>${p.name}</strong><br>Größe ${i.g}</div><span>${eur(p.preis)}</span><button type="button" data-n="${n}">Entfernen</button></div>`; }).join("") + `<p class="summe">Summe: ${eur(sum)}</p><button type="button" class="knopf" disabled>Zur Kasse (folgt mit Shopsystem)</button>`;
+    kz.querySelectorAll("[data-n]").forEach(b => b.onclick = async () => { await entferne(+b.dataset.n); zeichneKorb(); });
+  };
 
   /* Infoseiten */
   const it = document.getElementById("infotitel");
@@ -103,4 +141,15 @@
     e.preventDefault();
     f.innerHTML = "<p>Vielen Dank! (Demo: Es wird noch nichts gespeichert.)</p>";
   }));
+
+  /* Anmeldestatus prüfen, Warenkorb laden und zeichnen */
+  zeichneKorb();
+  if (db) {
+    db.auth.onAuthStateChange((ereignis, session) => {
+      const neu = session ? session.user : null;
+      if ((neu && neu.id) === (user && user.id) && ereignis !== "INITIAL_SESSION") return;
+      user = neu;
+      setTimeout(async () => { await ladeKorb(); zahl(); zeichneKorb(); }, 0);
+    });
+  }
 })();
